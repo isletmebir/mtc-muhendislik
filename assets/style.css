@@ -167,3 +167,4 @@ footer .acts svg{fill:currentColor}
 /* ana sayfadaki "Haritada görün" tuşu */
 .contact .btn.pin{display:inline-flex;align-items:center;gap:9px;margin-top:8px;padding:0 24px 0 19px;min-height:52px;border-radius:26px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:18px;text-decoration:none}
 .contact .btn.pin:hover{background:var(--navy);border-color:var(--navy)}.pin svg{width:22px;height:22px;fill:#fff;flex:none}
+.intro p{text-wrap:balance}
