@@ -1,0 +1,16 @@
+{
+  "name": "mtc-muhendislik",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/hero.js src/viewer.js --bundle --minify --format=iife --target=es2020 --outdir=assets && node tools/pages.mjs",
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "puppeteer-core": "^23.9.0"
+  }
+}
