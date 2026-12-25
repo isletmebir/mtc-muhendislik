@@ -1,4 +1,4 @@
-// kombi/*.html, hakkimizda.html, konum.html ve gizlilik.html sayfalarını üretir, index.html'in alt bölümünü yeniler. Metin ve teknik değerler burada düzenlenir.
+// kombi/*.html, hakkimizda.html, konum.html, kvkk.html ve gizlilik.html sayfalarını üretir, index.html'in alt bölümünü yeniler. Metin ve teknik değerler burada düzenlenir.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const small = {
@@ -56,7 +56,7 @@ const footer = (r) => `<footer>
       <p class="acts"><a class="btn" href="${WA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a><a class="btn" href="tel:+905528777725"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .700-.2 1z"/></svg>Ara</a></p>
     </div>
     <nav aria-label="Kurumsal"><h2>Kurumsal</h2>
-      <a href="${r}hakkimizda.html">Hakkımızda</a><a href="${r}index.html#sertifika">Sertifika</a><a href="${r}index.html#iletisim">İletişim</a><a href="${r}konum.html">Konum</a><a href="${r}gizlilik.html">Gizlilik</a></nav>
+      <a href="${r}hakkimizda.html">Hakkımızda</a><a href="${r}index.html#sertifika">Sertifika</a><a href="${r}index.html#iletisim">İletişim</a><a href="${r}konum.html">Konum</a><a href="${r}gizlilik.html">Gizlilik ve çerezler</a><a href="${r}kvkk.html">Aydınlatma Metni</a></nav>
     <nav aria-label="Hizmetler"><h2>Hizmetler</h2>
       <a href="${r}index.html#kombiler">Kombi satışı</a><a href="${r}index.html#tesisat">Tesisat projesi</a><a href="${r}index.html#tesisat">İç tesisat yapımı</a><a href="${r}index.html#tesisat">Bakım-onarım</a></nav>
     <nav aria-label="Kombi modelleri"><h2>Kombiler</h2>
@@ -124,14 +124,65 @@ const about = `<section class="lead">
     <div><dt>Geçerlilik</dt><dd>11.12.2026 – 11.12.2036</dd></div>
   </dl>
 </section>`;
+const kvkk = `<section class="lead">
+  <h1>Aydınlatma Metni</h1>
+  <p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca, bize ulaştığınızda kişisel verilerinizi nasıl kullandığımızı açıklıyoruz.</p>
+</section>
+<section class="text">
+  <h2>Veri sorumlusu</h2>
+  <p>MTC ISI MÜHENDİSLİK SANAYİ TİCARET LİMİTED ŞİRKETİ<br>Ulukavak Mahallesi, Osmancık Caddesi, S. Zeynep Doğa Apt. No: 233 D, Merkez / Çorum<br><a href="tel:+905528777725">0552 877 77 25</a>, <a href="mailto:info@mtcmuhendislik.com">info@mtcmuhendislik.com</a></p>
+  <h2>Hangi bilgileri alıyoruz?</h2>
+  <p>Adınız, telefon numaranız veya e-posta adresiniz, yazdığınız mesaj ve işin gereği olarak paylaştığınız adres, konut ve tesisat bilgileri. Sağlık bilgisi gibi özel nitelikli verileri istemiyoruz, lütfen mesajınıza yazmayın.</p>
+  <h2>Hangi amaçla ve hangi hukuki sebeple?</h2>
+  <ul>
+    <li>Sorunuzu yanıtlamak, teklif hazırlamak, satış ve tesisat işini yürütmek: sözleşmenin kurulması veya ifası için gerekli olması (KVKK m. 5/2-c).</li>
+    <li>Fatura düzenlemek ve mevzuatın istediği kayıtları tutmak: hukuki yükümlülüğümüzü yerine getirmek (KVKK m. 5/2-ç).</li>
+    <li>Olası bir uyuşmazlıkta haklarımızı korumak: bir hakkın tesisi, kullanılması veya korunması (KVKK m. 5/2-e).</li>
+  </ul>
+  <p>Bilgilerinizi reklam mesajı göndermek için kullanmayız.</p>
+  <h2>Bilgileri nasıl topluyoruz?</h2>
+  <p>Telefon, WhatsApp, e-posta ve yüz yüze görüşme yoluyla, sizin paylaşmanızla. Sitedeki form bilgilerinizi kaydetmez; yazdıklarınızı WhatsApp’ta hazır bir mesaja çevirir ve mesajı siz gönderirsiniz.</p>
+  <h2>Kimlerle paylaşıyoruz?</h2>
+  <ul>
+    <li>Doğalgaz projesi ve tesisat işlemleri için gerekli olduğu ölçüde, gaz dağıtım şirketi Çorumgaz ile.</li>
+    <li>Fatura ve muhasebe işlemleri için mali müşavirimizle.</li>
+    <li>Kanunen istenmesi halinde yetkili kamu kurumlarıyla.</li>
+  </ul>
+  <h2>WhatsApp kullanırsanız</h2>
+  <p>WhatsApp, yurt dışında da sunucuları olan ayrı bir şirketin hizmetidir. Buradan yazdığınızda mesajınız ve numaranız bu şirketin sistemlerinden geçer ve <a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=tr" target="_blank" rel="noopener">WhatsApp’ın gizlilik koşulları</a> geçerli olur. Bunu istemiyorsanız bizi telefonla arayabilir veya dükkâna gelebilirsiniz.</p>
+  <h2>Ne kadar saklıyoruz?</h2>
+  <p>Bilgilerinizi, talebiniz ve işiniz için gerekli olduğu sürece ve mevzuatın öngördüğü süreler boyunca saklar, sonra sileriz.</p>
+  <h2>Haklarınız</h2>
+  <p>KVKK’nın 11. maddesine göre bize başvurarak:</p>
+  <ul>
+    <li>Kişisel verinizin işlenip işlenmediğini öğrenebilir, işlenmişse bilgi isteyebilirsiniz.</li>
+    <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenebilirsiniz.</li>
+    <li>Yurt içinde veya yurt dışında aktarıldığı kişileri öğrenebilirsiniz.</li>
+    <li>Eksik veya yanlış işlenmişse düzeltilmesini isteyebilirsiniz.</li>
+    <li>Kanundaki şartlar oluştuğunda silinmesini veya yok edilmesini isteyebilirsiniz.</li>
+    <li>Düzeltme ve silme işlemlerinin, verinin aktarıldığı kişilere bildirilmesini isteyebilirsiniz.</li>
+    <li>Yalnızca otomatik sistemlerle yapılan analiz sonucu aleyhinize çıkan bir sonuca itiraz edebilirsiniz.</li>
+    <li>Kanuna aykırı işleme nedeniyle zarara uğrarsanız zararınızın giderilmesini isteyebilirsiniz.</li>
+  </ul>
+  <h2>Nasıl başvurursunuz?</h2>
+  <p>Yukarıdaki adrese yazılı olarak ya da e-postayla başvurabilirsiniz. Başvurunuzu en geç 30 gün içinde sonuçlandırırız.</p>
+  <p class="date">Son güncelleme: 25 Aralık 2026</p>
+</section>`;
 const place = `<section class="lead">
   <h1>Dükkânımız burada</h1>
   <p>Ulukavak Mahallesi, Osmancık Caddesi, S. Zeynep Doğa Apt. No: 233 D, Merkez / Çorum</p>
   <p class="acts"><a class="btn" href="${ROUTE}" target="_blank" rel="noopener">Yol tarifi alın</a><a class="btn line" href="tel:+905528777725">Arayın</a></p>
 </section>
 <section class="map" aria-label="Harita">
-  <iframe src="https://www.google.com/maps?q=${PLACE}&hl=tr&z=17&output=embed" title="Dükkânın haritadaki yeri" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
-  <p>Harita açılmadıysa <a href="${MAP}" target="_blank" rel="noopener">Google Haritalar’da açın</a>.</p>
+  <div class="frame" data-src="https://www.google.com/maps?q=${PLACE}&hl=tr&z=17&output=embed">
+    <div class="ask" role="group" aria-labelledby="izin">
+      <h2 id="izin">Haritayı gösterelim mi?</h2>
+      <p>Harita Google’dan yüklenir. Kabul ederseniz Google, IP adresiniz gibi bilgileri alabilir ve çerez kullanabilir. Reddederseniz sitenin geri kalanı aynı şekilde çalışır. <a href="gizlilik.html">Ayrıntılar</a></p>
+      <p class="acts"><button class="btn" type="button" data-map="evet">Kabul et</button><button class="btn" type="button" data-map="hayir">Reddet</button></p>
+    </div>
+    <div class="no" hidden><p>Harita kapalı. Yol tarifini yine de yukarıdaki tuşla alabilirsiniz.</p><p><button class="btn" type="button" data-map="evet">Haritayı göster</button></p></div>
+  </div>
+  <p><a href="${MAP}" target="_blank" rel="noopener">Google Haritalar’da açın</a><button class="undo" type="button" data-map="sil" hidden>Harita iznini geri alın</button></p>
 </section>
 <section class="front">
   <img src="assets/img/dukkan.webp" width="1600" height="1360" alt="Dükkânın 3D çizimi: DemirDöküm tabelası, ışıklı vitrinde üç kombi, cam kapı ve önünde basamaklar">
@@ -142,22 +193,22 @@ const place = `<section class="lead">
   </div>
 </section>`;
 const privacy = `<section class="lead">
-  <h1>Gizlilik</h1>
+  <h1>Gizlilik ve çerezler</h1>
   <p>Biz sizi izlemeyiz, bilgilerinizi de bu sitede saklamayız. Aşağıda hangi durumda ne olduğunu kısaca anlatıyoruz.</p>
 </section>
 <section class="text">
   <h2>Sitede gezinirken</h2>
-  <p>Sitenin kendisi çerez, reklam veya ziyaretçi takip aracı kullanmaz. Yazı tipleri ve görseller sitenin kendisinden yüklenir. Sitenin barındırıldığı sunucu, her web sitesinde olduğu gibi, IP adresi ve ziyaret zamanı gibi teknik kayıtlar tutabilir.</p>
-  <h2>Konum sayfasındaki harita</h2>
-  <p>Konum sayfasını açtığınızda harita Google’dan yüklenir. Bu sırada Google, IP adresiniz gibi teknik bilgileri alabilir ve çerez kullanabilir; Google’ın kendi gizlilik koşulları geçerlidir. Sitenin diğer sayfalarında harita yüklenmez.</p>
+  <p>Sitenin kendisi çerez, reklam veya ziyaretçi takip aracı kullanmaz. Yazı tipleri ve görseller sitenin kendisinden yüklenir. Site, GitHub Pages üzerinde yayınlanır. GitHub, güvenlik amacıyla ziyaretçilerin IP adresini kaydeder.</p>
+<h2 id="cerez">Çerezler ve konum sayfasındaki harita</h2>
+  <p>Çerez kullanabilecek tek bölüm, konum sayfasındaki Google haritasıdır. Harita ancak siz “Kabul et” derseniz yüklenir. O zaman Google, IP adresiniz gibi teknik bilgileri alabilir ve çerez kullanabilir; <a href="https://policies.google.com/privacy?hl=tr" target="_blank" rel="noopener">Google’ın gizlilik koşulları</a> geçerlidir.</p>
+  <p>Kabul ya da ret seçiminiz, tekrar sorulmasın diye yalnızca kendi tarayıcınızda saklanır. Fikrinizi istediğiniz zaman değiştirebilirsiniz. Google’ın daha önce bıraktığı çerezleri tarayıcınızın ayarlarından silebilirsiniz.</p>
+  <p><button class="btn" type="button" data-map="sil">Harita seçimimi sıfırla</button> <span id="durum" role="status"></span></p>
   <h2>Formu doldurduğunuzda</h2>
   <p>İletişim formundaki bilgiler sitede kaydedilmez. “WhatsApp’ta gönderin” tuşu yazdıklarınızı WhatsApp’ta hazır bir mesaja çevirir; mesaj ancak siz gönderirseniz bize ulaşır. WhatsApp’ın kendi gizlilik koşulları geçerlidir.</p>
   <h2>Bize ulaştığınızda</h2>
   <p>Telefon, WhatsApp veya e-postayla paylaştığınız ad, telefon ve adres gibi bilgileri talebinizi yanıtlamak ve işinizi yürütmek için kullanırız.</p>
-  <h2>Haklarınız</h2>
-  <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında bilgilerinizin işlenip işlenmediğini öğrenebilir, düzeltilmesini veya silinmesini isteyebilirsiniz. Bunun için <a href="mailto:info@mtcmuhendislik.com">info@mtcmuhendislik.com</a> adresine yazın.</p>
-  <h2>Veri sorumlusu</h2>
-  <p>MTC ISI MÜHENDİSLİK SANAYİ TİCARET LİMİTED ŞİRKETİ<br>Ulukavak Mahallesi, Osmancık Caddesi, S. Zeynep Doğa Apt. No: 233 D, Merkez / Çorum</p>
+  <h2>Kişisel verileriniz ve haklarınız</h2>
+  <p>Hangi bilgiyi neden aldığımızı, kiminle paylaştığımızı ve haklarınızı <a href="kvkk.html">Aydınlatma Metni</a>’nde bulabilirsiniz.</p>
 </section>`;
 const page = (m) => `<!doctype html>
 <html lang="tr">
@@ -227,7 +278,8 @@ ${footer('../')}
 mkdirSync(new URL('kombi/', root), { recursive: true });
 for (const m of M) writeFileSync(new URL(`kombi/${m.id}.html`, root), page(m));
 writeFileSync(new URL('hakkimizda.html', root), plain('Hakkımızda', 'MTC Isı Mühendislik: Çorum ve ilçelerinde DemirDöküm kombi satışı, doğalgaz iç tesisat projesi, yapım ve bakım-onarım. Sertifika No: ITS/211.', about));
+writeFileSync(new URL('kvkk.html', root), plain('Aydınlatma Metni', 'MTC Mühendislik KVKK aydınlatma metni: kişisel verilerinizi hangi amaçla kullandığımız ve haklarınız.', kvkk));
 writeFileSync(new URL('konum.html', root), plain('Konum', 'MTC Mühendislik dükkânının Çorum’daki yeri, haritası ve yol tarifi: Ulukavak Mah. Osmancık Cad. No: 233 D.', place));
-writeFileSync(new URL('gizlilik.html', root), plain('Gizlilik', 'MTC Isı Mühendislik web sitesinin gizlilik bilgileri.', privacy));
+writeFileSync(new URL('gizlilik.html', root), plain('Gizlilik ve çerezler', 'MTC Mühendislik web sitesinin gizlilik ve çerez bilgileri.', privacy));
 const home = new URL('index.html', root), html = readFileSync(home, 'utf8');
 writeFileSync(home, html.replace(/<footer>[\s\S]*<\/footer>/, () => footer('').replaceAll('href="index.html#', 'href="#')));

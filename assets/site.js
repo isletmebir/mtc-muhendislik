@@ -28,4 +28,25 @@
       lines[i].className = 'on';
     }, 4500);
   }
+  // harita izni: Google haritası yalnızca kabul edilirse yüklenir, seçim bu tarayıcıda saklanır
+  const frame = document.querySelector('.frame'), KEY = 'harita';
+  const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: (v) => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { /* saklanamazsa yeniden sorulur */ } } };
+  function map(v) {
+    if (!frame) return;
+    frame.querySelector('iframe')?.remove();
+    if (v === 'evet') {
+      const f = document.createElement('iframe');
+      f.title = 'Dükkânın haritadaki yeri'; f.referrerPolicy = 'no-referrer'; f.allowFullscreen = true; f.src = frame.dataset.src;
+      frame.append(f);
+    }
+    frame.querySelector('.ask').hidden = !!v;
+    frame.querySelector('.no').hidden = v !== 'hayir';
+    document.querySelector('.undo').hidden = v !== 'evet';
+  }
+  map(store.get());
+  for (const b of document.querySelectorAll('[data-map]')) b.addEventListener('click', () => {
+    const v = b.dataset.map === 'sil' ? null : b.dataset.map, note = document.getElementById('durum');
+    store.set(v); map(v);
+    if (note) note.textContent = 'Sıfırlandı. Konum sayfasında yeniden sorulacak.';
+  });
 }

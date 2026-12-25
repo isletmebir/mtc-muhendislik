@@ -168,3 +168,12 @@ footer .acts svg{fill:currentColor}
 .contact .btn.pin{display:inline-flex;align-items:center;gap:9px;margin-top:8px;padding:0 24px 0 19px;min-height:52px;border-radius:26px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:18px;text-decoration:none}
 .contact .btn.pin:hover{background:var(--navy);border-color:var(--navy)}.pin svg{width:22px;height:22px;fill:#fff;flex:none}
 .intro p{text-wrap:balance}
+/* harita izni */
+.frame{position:relative;min-height:clamp(340px,56vh,560px);background:#e0ece9;display:grid;place-items:center;padding:28px var(--g)}
+.map .frame iframe{position:absolute;inset:0;height:100%}
+.ask,.no{max-width:38em;text-align:center}.ask[hidden],.no[hidden],.undo[hidden]{display:none}
+.ask h2{font-size:clamp(23px,2.2vw,30px)}.map .frame p{padding:0;margin-top:12px;font-size:16px;color:var(--ink)}
+.map .acts{display:flex;justify-content:center;gap:12px}.map .frame .acts,.map .no p+p{margin-top:20px}.map .acts .btn{flex:0 1 160px}
+.map>p{display:flex;flex-wrap:wrap;gap:4px 24px}.undo{padding:0;border:0;background:none;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
+.text ul{margin:10px 0 0;padding-left:1.2em;max-width:44em}.text li{margin-top:6px}.text .date{margin-top:32px;font-size:15px;color:var(--soft)}
+.hint a{color:var(--blue)}
