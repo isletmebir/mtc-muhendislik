@@ -51,13 +51,28 @@ async function start() {
   const pts = new Map();
   let moved = 0, multi = false, tap = null;
   const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  // Dokunmada karar ilk temasta verilir: parmak kombinin üstündeyse kalkana kadar kombiyi çevirir
+  // (dışına çıksa bile), dışındaysa sayfa kayar. İki parmak her yerde yakınlaştırır.
+  const outside = new Map(), ray = new THREE.Raycaster(), hull = new THREE.Box3(new THREE.Vector3(-W / 2 - 0.2, -H / 2 - 0.6, -D / 2 - 0.2), new THREE.Vector3(W / 2 + 0.2, H / 2 + 0.2, D / 2 + 0.3));
+  function onModel(e) {
+    const b = canvas.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2), cam);
+    return ray.ray.applyMatrix4(spin.matrixWorld.clone().invert()).intersectsBox(hull);
+  }
+  const hold = (e) => { if (pts.size && e.cancelable) e.preventDefault(); };
+  canvas.addEventListener('touchstart', hold, { passive: false });
+  canvas.addEventListener('touchmove', hold, { passive: false });
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' && !pts.size && !outside.size && !onModel(e)) { outside.set(e.pointerId, { x: e.clientX, y: e.clientY }); return; }
     if (!pts.size) { moved = 0; multi = false; }
+    for (const [id, p] of outside) pts.set(id, p);
+    outside.clear();
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size > 1) multi = true;
     canvas.setPointerCapture(e.pointerId); act();
   });
   canvas.addEventListener('pointermove', (e) => {
+    const o = outside.get(e.pointerId); if (o) { o.x = e.clientX; o.y = e.clientY; }
     const p = pts.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y, before = pts.size === 2 ? gap() : 0;
     p.x = e.clientX; p.y = e.clientY; moved += Math.hypot(dx, dy);
@@ -66,12 +81,13 @@ async function start() {
     turn(dx * 0.008 * k, dy * 0.006 * k);
   });
   canvas.addEventListener('pointerup', (e) => {
+    if (outside.delete(e.pointerId)) { tap = null; return; }
     pts.delete(e.pointerId);
     if (pts.size || multi || moved > 8) { tap = null; return; }
     if (tap && e.timeStamp - tap.t < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) { tap = null; toggle(); }
     else tap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
   });
-  canvas.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); tap = null; });
+  canvas.addEventListener('pointercancel', (e) => { outside.delete(e.pointerId); pts.delete(e.pointerId); tap = null; });
   // dokunmatik yüzeyde parmak açma (ctrl+tekerlek); düz tekerlek sayfayı kaydırır
   canvas.addEventListener('wheel', (e) => { if (e.ctrlKey) { e.preventDefault(); zoom(to.zoom * Math.exp(-e.deltaY * 0.01)); } }, { passive: false });
   canvas.addEventListener('keydown', (e) => {

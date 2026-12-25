@@ -195,7 +195,7 @@ ${m.fit.rows.map(([k, a, b]) => `        <li><span>${k}</span><b>${a}</b><span>$
       <img src="../assets/img/${m.id}.webp" alt="DemirDöküm ${m.name} kombi">
       <canvas tabindex="0" role="img" aria-label="${m.name} 3D modeli. Sürükleyerek veya ok tuşlarıyla döndürün."></canvas>
     </div>
-    <p class="how"><span class="mouse">Döndürmek için sürükleyin, panele yaklaşmak için çift tıklayın</span><span class="touch">Yana kaydırarak döndürün, iki parmakla yakınlaştırın</span></p>
+    <p class="how"><span class="mouse">Döndürmek için sürükleyin, panele yaklaşmak için çift tıklayın</span><span class="touch">Parmağınızla çevirin, iki parmakla yakınlaştırın</span></p>
   </div>
 </section>
 <section class="points">
