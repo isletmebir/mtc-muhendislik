@@ -75,8 +75,8 @@ async function start() {
       v.set(tagR * sin, tagR * cos - R, 0).project(cam);
       a.style.transform = `translate(${((v.x + 1) / 2) * w}px,${((1 - v.y) / 2) * h}px) translate(-50%,-50%) rotate(${phi}rad)`;
       if (tag) { // kombinin üst kenarının biraz üstünde, onunla birlikte yatar
-        v.set((R + m.h + 0.75) * sin, (R + m.h + 0.75) * cos - R, 0).project(cam);
-        tag.style.transform = `translate(${((v.x + 1) / 2) * w}px,${((1 - v.y) / 2) * h}px) translate(-50%,-50%) rotate(${phi}rad)`;
+        v.set((R + m.h + 0.3) * sin, (R + m.h + 0.3) * cos - R, 0).project(cam);
+        tag.style.transform = `translate(${((v.x + 1) / 2) * w}px,${((1 - v.y) / 2) * h}px) translate(-50%,-50%) rotate(${phi}rad) translateY(-26px)`;
       }
     }
     renderer.render(scene, cam);

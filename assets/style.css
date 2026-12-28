@@ -193,5 +193,5 @@ footer .acts svg{fill:currentColor}
 @media(prefers-reduced-motion:reduce){.hub img{transition:none}}
 /* ademiX üstündeki "Popüler" etiketi */
 .pop{padding:5px 12px;border-radius:14px;background:var(--gas);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none}
-.labels .pop{position:absolute;left:0;top:0}.pic{position:relative;text-decoration:none}.pic .pop{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%)}
-@media(max-width:480px){.pop{padding:4px 10px;font-size:13px}.pic .pop{top:20%}}
+.labels .pop{position:absolute;left:0;top:0}.pic{position:relative;text-decoration:none}.pic .pop{position:absolute;left:50%;top:21.5%;transform:translate(-50%,-50%)}
+@media(max-width:480px){.pop{padding:4px 10px;font-size:13px}.pic .pop{top:15%}}
