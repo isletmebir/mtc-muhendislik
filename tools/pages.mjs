@@ -1,7 +1,11 @@
 // Kombi, klima, VRF ve ısı pompası sayfalarını, urunler.html ile kategori sayfalarını, hakkimizda.html, konum.html, kvkk.html ve gizlilik.html sayfalarını üretir, index.html'in alt bölümünü yeniler. Metin ve teknik değerler burada düzenlenir.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync as write, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { CATS, GROUPS } from './climate-data.mjs';
 const root = new URL('../', import.meta.url);
+// Stil ve betik adreslerine içerikten üretilen sürüm eklenir; dosya değişince tarayıcı önbellekteki eskisini kullanmaz
+const version = (f) => createHash('sha256').update(readFileSync(new URL('assets/' + f, root))).digest('hex').slice(0, 8);
+const writeFileSync = (url, page) => write(url, page.replace(/assets\/([\w-]+\.(?:css|js))(?:\?v=\w+)?"/g, (_, f) => `assets/${f}?v=${version(f)}"`));
 const small = {
   cols: ['P 24', 'P 28'], 
   rows: [['Isıtma gücü (50-30 °C)', '3,8–25,5 kW', '4,5–29,6 kW'], ['Isıtma gücü (75-55 °C)', '3,5–23,4 kW', '4–27,3 kW'], ['Mevsimsel ısıtma verimliliği', '%92 (A)', '%93 (A)'], ['Sıcak su debisi (30 °C artış)', '11,5 l/dk', '13,4 l/dk'], ['En düşük su debisi', '1,7 l/dk', '1,7 l/dk'], ['Ölçü (Y×G×D)', '626×400×270 mm', '626×400×270 mm'], ['Net ağırlık', '25,2 kg', '27,4 kg'], ['Ses gücü', '53 dB(A)', '54 dB(A)'], ['Genleşme tankı', '8 lt', '8 lt'], ['Baca ölçüsü', '60/100 mm', '60/100 mm'], ['Koruma sınıfı', 'IPX5', 'IPX5'], ['Yıllık elektrik tüketimi', '43 kWh', '46 kWh']],
