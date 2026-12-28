@@ -70,6 +70,7 @@ const footer = (r) => `<footer>
     <p>© 2026 MTC ISI MÜHENDİSLİK SANAYİ TİCARET LİMİTED ŞİRKETİ</p>
     <p>DemirDöküm ve model adları, hak sahiplerinin markalarıdır.</p>
   </div>
+  <p class="made"><a href="https://megriva.com" target="_blank" rel="noopener">Megriva teknolojisi ile</a></p>
 </footer>`;
 const plain = (title, desc, body) => `<!doctype html>
 <html lang="tr">

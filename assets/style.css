@@ -102,6 +102,7 @@ footer nav a,footer .where a{padding:7px 0;font-size:16px;font-weight:400;line-h
 .who p{margin-top:10px;font-size:16px;max-width:27em}
 footer .btn{min-height:46px;background:#fff;border-color:#fff;color:var(--blue)}footer .btn:hover{background:#d5efe9}footer .btn.line{background:none;color:#fff}footer .btn.line:hover{background:#ffffff26}footer :focus-visible{outline-color:var(--gas)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;margin-top:40px;padding-top:20px;border-top:1px solid #467a70;font-size:14px;color:#d5efe9}
+.made{margin-top:14px;text-align:center;font-size:14px}.made a{display:inline-block;padding:8px 0;color:#d5efe9;text-decoration:none}.made a:hover{color:#fff;text-decoration:underline}
 @media(max-width:1080px){footer .cols{grid-template-columns:repeat(3,minmax(0,1fr))}.who{grid-column:1/-1}}
 @media(max-width:860px){footer nav{order:0;width:auto}footer .cols{grid-template-columns:1fr 1fr}footer nav a,footer .where a{padding:10px 0}}
 /* hakkımızda ve gizlilik */
