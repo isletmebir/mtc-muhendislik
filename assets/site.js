@@ -5,7 +5,7 @@
   const PHONE = '905528777725';
   const wa = (t) => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
   for (const a of document.querySelectorAll('[data-ask]')) {
-    a.href = wa(`Merhaba, DemirDöküm ${a.dataset.ask} kombi için fiyat ve stok bilgisi alabilir miyim?`);
+    a.href = wa(`Merhaba, DemirDöküm ${a.dataset.ask} ${a.dataset.kind || 'kombi'} için fiyat ve stok bilgisi alabilir miyim?`);
     a.target = '_blank'; a.rel = 'noopener';
     a.setAttribute('aria-label', `${a.dataset.ask} için WhatsApp’tan fiyat sorun`);
   }

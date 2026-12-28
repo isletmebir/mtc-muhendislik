@@ -5,13 +5,18 @@ import { build } from 'esbuild';
 import puppeteer from 'puppeteer-core';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bundle = async (f) => (await build({ entryPoints: [root + f], bundle: true, write: false, format: 'iife' })).outputFiles[0].text;
-const only = process.argv[2]; // "ev" ya da "dukkan" yazılırsa yalnızca o görsel
+const only = process.argv[2]; // "ev", "dukkan" ya da "iklim" yazılırsa yalnızca o görsel
 const b = await puppeteer.launch({ channel: 'chrome', args: ['--use-angle=metal', '--allow-file-access-from-files'] });
 const p = await b.newPage();
 await p.goto('file://' + root + 'tools/blank.html');
 const save = (k, d) => writeFileSync(`${root}assets/img/${k}.webp`, Buffer.from(d.split(',')[1], 'base64'));
 mkdirSync(root + 'assets/img', { recursive: true });
 p.on('pageerror', (e) => console.error(e.message));
+mkdirSync(root + 'assets/img/urunler', { recursive: true });
+if (!only || only === 'iklim') { // npm run render iklim a7,kion
+  await p.addScriptTag({ content: await bundle('src/render.js') });
+  for (const [k, d] of Object.entries(await p.evaluate((l) => window.renderClimate(l), process.argv[3]?.split(',')))) save('urunler/' + k, d);
+}
 if (!only) {
   await p.addScriptTag({ content: await bundle('src/render.js') });
   for (const [k, d] of Object.entries(await p.evaluate(() => window.renderAll()))) save(k, d);

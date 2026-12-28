@@ -2,10 +2,11 @@
 // çift tıklama/dokunma panele yaklaşır ve geri döner.
 import * as THREE from 'three';
 import { MODELS, fontsReady } from './models.js';
+import { CLIMATE } from './climate.js';
 import { makeRenderer, makeScene } from './scene.js';
 
 const box = document.getElementById('viewer'), canvas = box.querySelector('canvas');
-const info = MODELS.find((m) => m.id === document.body.dataset.model);
+const info = [...MODELS, ...CLIMATE].find((m) => m.id === document.body.dataset.model);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 async function start() {
@@ -15,11 +16,12 @@ async function start() {
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(160, 100), new THREE.ShadowMaterial({ color: 0x00211b, opacity: 0.32 }));
   wall.position.z = -6; wall.receiveShadow = true; scene.add(wall);
 
-  const { w: W, h: H, d: D } = info, spin = new THREE.Group(), model = info.make();
+  const spin = new THREE.Group(), model = info.make(), { w: W, h: H, d: D } = info;
   model.position.y = -H / 2; spin.add(model); scene.add(spin);
 
-  const PANEL = 1.1 - H / 2; // kumanda panelinin yüksekliği
-  const cur = { yaw: -1.5, pitch: 0.1, zoom: 0.9, y: 0 }, to = { yaw: -0.5, pitch: 0.08, zoom: 1, y: 0 };
+  const PANEL = (info.focus ?? 1.1) - H / 2; // yakınlaşınca bakılan yükseklik (kombide kumanda paneli)
+  const { yaw: YAW = -0.5, pitch: PITCH = 0.08, near: NEAR = 0.06 } = info; // tavan tipi üniteler alttan görünür
+  const cur = { yaw: YAW - 1, pitch: PITCH, zoom: 0.9, y: 0 }, to = { yaw: YAW, pitch: PITCH, zoom: 1, y: 0 };
   let w = 1, h = 1, fit = 40, touched = false, t = 0, last = 0, raf = 0, visible = true;
   if (still) Object.assign(cur, to);
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n)), v = new THREE.Vector3();
@@ -34,7 +36,7 @@ async function start() {
   function tick(now) {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; t += dt;
-    if (!touched && !still) to.yaw = -0.5 * Math.cos(t * 0.45); // dokunulana kadar hafif salınım
+    if (!touched && !still) to.yaw = YAW * Math.cos(t * 0.45); // dokunulana kadar hafif salınım
     const k = still ? 1 : 1 - Math.exp(-7 * dt);
     let moving = !touched && !still;
     for (const p in cur) { const e = to[p] - cur[p]; cur[p] += e * k; if (Math.abs(e) > 0.0005) moving = true; }
@@ -46,7 +48,7 @@ async function start() {
   const turn = (dx, dy) => { act(); to.yaw = clamp(to.yaw + dx, -2.2, 2.2); to.pitch = clamp(to.pitch + dy, -1.1, 0.9); };
   // yakınlaştıkça bakış noktası panele kayar
   const zoom = (z) => { act(); to.zoom = clamp(z, 0.85, 3.6); to.y = PANEL * clamp((to.zoom - 1) / 1.4, 0, 1); };
-  const toggle = () => { const near = to.zoom > 1.4; zoom(near ? 1 : 2.6); to.yaw = near ? -0.5 : -0.12; to.pitch = 0.06; };
+  const toggle = () => { const near = to.zoom > 1.4; zoom(near ? 1 : 2.6); to.yaw = near ? YAW : -0.12; to.pitch = near ? PITCH : NEAR; };
 
   const pts = new Map();
   let moved = 0, multi = false, tap = null;

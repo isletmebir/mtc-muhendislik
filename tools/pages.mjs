@@ -1,5 +1,6 @@
-// kombi/*.html, hakkimizda.html, konum.html, kvkk.html ve gizlilik.html sayfalarını üretir, index.html'in alt bölümünü yeniler. Metin ve teknik değerler burada düzenlenir.
+// Kombi, klima, VRF ve ısı pompası sayfalarını, urunler.html ile kategori sayfalarını, hakkimizda.html, konum.html, kvkk.html ve gizlilik.html sayfalarını üretir, index.html'in alt bölümünü yeniler. Metin ve teknik değerler burada düzenlenir.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { CATS, GROUPS } from './climate-data.mjs';
 const root = new URL('../', import.meta.url);
 const small = {
   cols: ['P 24', 'P 28'], 
@@ -33,7 +34,7 @@ const M = [
 const header = (r) => `<header>
   <a class="brand" href="${r}index.html" aria-label="MTC Mühendislik - İnşaat, ana sayfa"><img src="${r}assets/img/mtc-logo.svg" width="305" height="137" alt=""><img class="renkli" src="${r}assets/img/mtc-logo-renkli.svg" width="305" height="137" alt=""><span>Mühendislik - İnşaat</span></a>
   <nav aria-label="Ana menü">
-    <a href="${r}index.html#kombiler">Kombiler</a>
+    <a href="${r}urunler.html">Ürünler</a>
     <a href="${r}index.html#tesisat">Tesisat</a>
     <a href="${r}index.html#sertifika">Sertifika</a>
     <a href="${r}index.html#iletisim">İletişim</a>
@@ -50,7 +51,7 @@ const footer = (r) => `<footer>
   <div class="cols">
     <div class="who">
       <p class="mark"><img src="${r}assets/img/mtc-logo.svg" width="305" height="137" alt="MTC"><span>Mühendislik - İnşaat</span></p>
-      <p>Çorum ve ilçelerinde DemirDöküm kombi satışı, doğalgaz iç tesisat projesi, yapım ve bakım-onarım.</p>
+      <p>Çorum ve ilçelerinde DemirDöküm kombi, klima, VRF ve ısı pompası satışı; doğalgaz iç tesisat projesi, yapım ve bakım-onarım.</p>
       <p>Sertifika No: <a href="${r}index.html#sertifika">ITS/211</a></p>
       <p class="gaz"><img src="${r}assets/img/corumgaz-logo.png" width="230" height="46" alt="Çorumgaz"><span>yetkili firma</span></p>
       <p class="acts"><a class="btn" href="${WA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a><a class="btn" href="tel:+905528777725"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .700-.2 1z"/></svg>Ara</a></p>
@@ -58,9 +59,9 @@ const footer = (r) => `<footer>
     <nav aria-label="Kurumsal"><h2>Kurumsal</h2>
       <a href="${r}hakkimizda.html">Hakkımızda</a><a href="${r}index.html#sertifika">Sertifika</a><a href="${r}index.html#iletisim">İletişim</a><a href="${r}konum.html">Konum</a><a href="${r}gizlilik.html">Gizlilik ve çerezler</a><a href="${r}kvkk.html">Aydınlatma Metni</a></nav>
     <nav aria-label="Hizmetler"><h2>Hizmetler</h2>
-      <a href="${r}index.html#kombiler">Kombi satışı</a><a href="${r}index.html#tesisat">Tesisat projesi</a><a href="${r}index.html#tesisat">İç tesisat yapımı</a><a href="${r}index.html#tesisat">Bakım-onarım</a></nav>
-    <nav aria-label="Kombi modelleri"><h2>Kombiler</h2>
-      ${M.map((m) => `<a href="${r}kombi/${m.id}.html">${m.name}</a>`).join('')}</nav>
+      <a href="${r}urunler.html">Cihaz satışı</a><a href="${r}index.html#tesisat">Tesisat projesi</a><a href="${r}index.html#tesisat">İç tesisat yapımı</a><a href="${r}index.html#tesisat">Bakım-onarım</a></nav>
+    <nav aria-label="Ürünler"><h2>Ürünler</h2>
+      <a href="${r}kombiler.html">Kombiler</a>${CATS.map((c) => `<a href="${r}${c.file}.html">${c.name}</a>`).join('')}</nav>
     <div class="where"><h2>İletişim</h2>
       <a href="tel:+905528777725">0552 877 77 25</a>
       <a href="mailto:info@mtcmuhendislik.com">info@mtcmuhendislik.com</a>
@@ -96,8 +97,8 @@ ${footer('')}
 </html>
 `;
 const about = `<section class="lead">
-  <h1>Çorum’da kombi ve doğalgaz tesisatı</h1>
-  <p>MTC Isı Mühendislik Sanayi Ticaret Limited Şirketi, Çorum ve ilçelerinde DemirDöküm kombi satışı yapar; doğalgaz iç tesisatının projesini, yapımını ve bakım-onarımını üstlenir.</p>
+  <h1>Çorum’da ısıtma, soğutma ve doğalgaz tesisatı</h1>
+  <p>MTC Isı Mühendislik Sanayi Ticaret Limited Şirketi, Çorum ve ilçelerinde DemirDöküm kombi, klima, VRF sistemi ve ısı pompası satışı yapar; doğalgaz iç tesisatının projesini, yapımını ve bakım-onarımını üstlenir.</p>
 </section>
 <section class="story">
   <img src="assets/img/ev.webp" width="1500" height="1300" alt="Gaz hattı, sayaç, kombi, ocak ve radyatörün göründüğü önü açık ev maketi">
@@ -229,17 +230,17 @@ ${header('../')}
 <main id="icerik">
 <section class="hero product">
   <div class="about">
-    <p><a href="../index.html#kombiler">Tüm kombiler</a></p>
+    <p class="crumb"><a href="../urunler.html">Ürünler</a> / <a href="../kombiler.html">Kombiler</a></p>
     <h1>DemirDöküm ${m.name}</h1>
     <p class="kw">${m.kw}</p>
     <p>${m.text}</p>
-    <div class="fit">
+    ${m.fit ? `<div class="fit">
       <h2>${m.fit.head}</h2>
       <ul>
 ${m.fit.rows.map(([k, a, b]) => `        <li><span>${k}</span><b>${a}</b><span>${b}</span></li>`).join('\n')}
       </ul>
       <p>Yalıtımı zayıf, köşe veya çatı katı evlerde aralığın alt ucunu esas alın. ${m.fit.alt[0]} <a href="${m.fit.alt[1]}.html">${m.fit.alt[2]}</a> daha uygundur.</p>
-    </div>
+    </div>` : '<!--fit-->'}
     <p class="acts"><a class="btn" data-ask="${m.name}">Fiyat sorun</a><a class="btn line" href="#teknik">Teknik değerler</a></p>
   </div>
   <div class="look">
@@ -255,12 +256,12 @@ ${m.pts.map(([a, b]) => `  <div><h2>${a}</h2><p>${b}</p></div>`).join('\n')}
 </section>
 <section class="tech" id="teknik">
   <h2>Teknik değerler</h2>
-  <table class="c${m.cols.length}">
+  <div class="wrap"${m.cols.length > 4 ? ' tabindex="0" role="region" aria-label="Teknik değerler tablosu"' : ''}><table class="c${m.cols.length}${m.cols.length > 4 ? ' wide' : ''}">
     <thead><tr><th scope="col">Model</th>${m.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
     <tbody>
 ${m.rows.map(([k, ...v]) => `      <tr><th scope="row">${k}</th>${v.every((x) => x === v[0]) ? `<td colspan="${v.length}">${v[0]}</td>` : v.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
     </tbody>
-  </table>
+  </table></div>
   <p class="note">Değerler <a href="https://www.demirdokum.com.tr/urunler/${m.src}.html" target="_blank" rel="noopener">DemirDöküm ürün sayfasından</a> alınmıştır (Aralık 2026). 3D model, ürünün gerçek ölçülerine göre hazırlanmış bir çizimdir; küçük ayrıntılar farklı olabilir. Metrekare aralıkları yaklaşık değerlerdir; kesin kapasite evin ısı kaybına göre belirlenir.</p>
 </section>
 <section class="others">
@@ -276,11 +277,83 @@ ${footer('../')}
 </body>
 </html>
 `;
+/* ---- ürünler, kategoriler ve klima / VRF / ısı pompası sayfaları ---- */
+const home = new URL('index.html', root), html = readFileSync(home, 'utf8');
+const pic = (id, p = '') => `${p}assets/img/urunler/${id}.webp`;
+const card = (c, m) => `    <article>
+      <a class="pic" href="${c.dir}/${m.id}.html" tabindex="-1"><img src="${pic(m.id)}" width="800" height="800" loading="lazy" alt="DemirDöküm ${m.name}"></a>
+      <div><h3><a href="${c.dir}/${m.id}.html">${m.name}</a></h3><p class="kw">${m.kw}</p><p>${m.short}</p>
+      <dl>${m.card.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+      <p class="links"><a href="${c.dir}/${m.id}.html" aria-label="${m.name} ürününü 3D inceleyin">3D inceleyin</a><a data-ask="${m.name}" data-kind="${c.one}">Fiyat sorun</a></p></div>
+    </article>`;
+const shelf = (c, h2, p, items) => `<section class="models shelf">
+  <div class="head"><h2>${h2}</h2><p>${p}</p></div>
+  <div class="grid n${items.length === 3 ? 3 : 4}">
+${items.map((m) => card(c, m)).join('\n')}
+  </div>
+</section>`;
+const crumb = '<p class="crumb"><a href="urunler.html">Ürünler</a></p>';
+const srcNote = '<section class="models shelf end"><p class="note">Teknik değerler demirdokum.com.tr ürün sayfalarından ve broşürlerinden alınmıştır (Aralık 2026). Görseller, ürünlere göre hazırlanmış 3D çizimlerdir; birbirleriyle aynı ölçekte değildir.</p></section>';
+const category = (c) => `<section class="lead cat">
+  ${crumb}
+  <h1>${c.h1}</h1>
+  <p>${c.lead}</p>
+</section>
+${c.dir === 'vrf' ? GROUPS.map(([g, p]) => shelf(c, g, p, c.items.filter((m) => m.group === g))).join('\n') : shelf(c, c.h2, c.p, c.items)}
+${srcNote}`;
+// kombi kartları ana sayfadan alınır, böylece metinler tek yerde kalır
+const boilers = `<section class="lead cat">
+  ${crumb}
+  <h1>Kombiler</h1>
+  <p>Beş yoğuşmalı DemirDöküm kombi. Evinizin büyüklüğüne ve banyo sayısına göre birlikte seçelim.</p>
+</section>
+<section class="models shelf">
+  <div class="head"><h2>Beş kombi, aynı ölçekte</h2><p>Boyları birbirine göre gerçek orandadır. Güncel fiyatı ve stok durumunu bizden öğrenin.</p></div>
+  ${html.match(/<div class="grid">[\s\S]*?<\/article>\s*<\/div>\s*<p class="note">[\s\S]*?<\/p>/)[0]}
+</section>`;
+const hub = `<section class="lead cat">
+  <h1>Ürünler</h1>
+  <p>DemirDöküm ısıtma ve soğutma ürünleri. Her ürünü 3D olarak döndürüp yakından inceleyebilirsiniz.</p>
+</section>
+<section class="hub" aria-label="Ürün grupları">
+${[{ file: 'kombiler', name: 'Kombiler', count: 'Yoğuşmalı, 5 model', img: 'assets/img/nitromix-ioni.webp', text: 'Doğalgazla ısınma ve sıcak su için.' }, ...CATS.map((c) => ({ ...c, img: pic(c.cover), text: { klima: 'Tek bir odayı ya da salonu soğutmak ve ısıtmak için.', vrf: 'Çok odalı villa, ofis, otel ve mağazalar için.', 'isi-pompasi': 'Gaz kullanmadan ısınma, soğutma ve sıcak su için.' }[c.dir] }))].map((c) => `  <a href="${c.file}.html"><img src="${c.img}" width="800" height="800" alt=""><span><b>${c.name}</b><span>${c.text}</span><small>${c.count}</small></span></a>`).join('\n')}
+</section>`;
+const origin = (m) => m.note === 'proportion' ? '3D modelin oranları ürün fotoğrafından çıkarılmıştır; küçük ayrıntılar farklı olabilir.' : '3D model, ürünün ölçülerine göre hazırlanmış bir çizimdir; küçük ayrıntılar farklı olabilir.';
+const unit = (c, m) => {
+  const near = c.items.filter((o) => o !== m && o.group === m.group), i = c.items.filter((o) => o.group === m.group).indexOf(m), others = [...near.slice(i), ...near.slice(0, i)].slice(0, 4);
+  return page({ id: m.id, name: m.name, kw: m.kw, text: m.text, src: m.src, pts: m.pts, cols: m.cols, rows: m.rows })
+    .replace(/<title>[^<]*/, `<title>DemirDöküm ${m.name}${c.dir === 'vrf' ? ' VRF' : ' ' + c.one} | MTC Isı Mühendislik, Çorum`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1DemirDöküm ${m.name} (${m.kw}) ürününü 3D inceleyin. ${m.text} Çorum’da fiyat için MTC Isı Mühendislik: 0552 877 77 25`)
+    .replace(/<p class="crumb">.*<\/p>/, `<p class="crumb"><a href="../urunler.html">Ürünler</a> / <a href="../${c.file}.html">${c.name}</a></p>`)
+    .replace('<!--fit-->', m.fit ? `<div class="fit${m.fit.unit ? ' btu' : ''}">
+      <h2>${m.fit.head}</h2>
+      <ul>
+${m.fit.rows.map(([k, a, b]) => `        <li><span>${k}</span><b>${a}</b><span>${b}</span></li>`).join('\n')}
+      </ul>
+      <p>${m.fit.text}</p>
+    </div>` : `<div class="fit"><h2>${m.where[0]}</h2><p>${m.where[1]}</p></div>`)
+    .replace(`data-ask="${m.name}"`, `data-ask="${m.name}" data-kind="${c.one}"`)
+    .replace(`../assets/img/${m.id}.webp" alt="DemirDöküm ${m.name} kombi"`, `${pic(m.id, '../')}" alt="DemirDöküm ${m.name}"`)
+    .replace('panele yaklaşmak için çift tıklayın', 'yakından bakmak için çift tıklayın')
+    .replace(/(<\/a> alınmıştır|ürün sayfasından<\/a> alınmıştır) \(Aralık 2026\)\.[^<]*/, `$1 (Aralık 2026). ${origin(m)}${m.extra ? ' ' + m.extra : ''}${m.where || c.dir === 'klima' ? '' : ' Isıtma ve ses değerleri ürün broşüründendir.'}`)
+    .replace(/<section class="others">[\s\S]*?<\/section>/, `<section class="others">
+  <h2>${m.group ? 'Diğer ' + m.group.toLocaleLowerCase('tr') : 'Diğer ' + c.name.toLocaleLowerCase('tr')}</h2>
+  <div>
+${others.map((o) => `    <a href="${o.id}.html"><img src="${pic(o.id, '../')}" width="800" height="800" loading="lazy" alt=""><b>${o.name}</b><span>${o.kw}</span></a>`).join('\n')}
+  </div>
+</section>`);
+};
+for (const c of CATS) {
+  mkdirSync(new URL(c.dir + '/', root), { recursive: true });
+  for (const m of c.items) writeFileSync(new URL(`${c.dir}/${m.id}.html`, root), unit(c, m));
+  writeFileSync(new URL(c.file + '.html', root), plain(`DemirDöküm ${c.name.toLocaleLowerCase('tr').replace('vrf', 'VRF')}`, `${c.desc} Çorum’da fiyat için MTC Isı Mühendislik: 0552 877 77 25`, category(c)));
+}
+writeFileSync(new URL('urunler.html', root), plain('Ürünler', 'DemirDöküm kombi, klima, VRF sistemi ve ısı pompalarını 3D inceleyin. Çorum’da fiyat için MTC Isı Mühendislik: 0552 877 77 25', hub));
+writeFileSync(new URL('kombiler.html', root), plain('DemirDöküm kombiler', 'DemirDöküm ademiX, vintomiX, nitromiX, nitromiX ioni ve isomiX yoğuşmalı kombileri 3D inceleyin. Çorum’da fiyat için: 0552 877 77 25', boilers));
 mkdirSync(new URL('kombi/', root), { recursive: true });
 for (const m of M) writeFileSync(new URL(`kombi/${m.id}.html`, root), page(m));
-writeFileSync(new URL('hakkimizda.html', root), plain('Hakkımızda', 'MTC Isı Mühendislik: Çorum ve ilçelerinde DemirDöküm kombi satışı, doğalgaz iç tesisat projesi, yapım ve bakım-onarım. Sertifika No: ITS/211.', about));
+writeFileSync(new URL('hakkimizda.html', root), plain('Hakkımızda', 'MTC Isı Mühendislik: Çorum ve ilçelerinde DemirDöküm kombi, klima, VRF ve ısı pompası satışı, doğalgaz iç tesisat projesi, yapım ve bakım-onarım. Sertifika No: ITS/211.', about));
 writeFileSync(new URL('kvkk.html', root), plain('Aydınlatma Metni', 'MTC Mühendislik KVKK aydınlatma metni: kişisel verilerinizi hangi amaçla kullandığımız ve haklarınız.', kvkk));
 writeFileSync(new URL('konum.html', root), plain('Konum', 'MTC Mühendislik dükkânının Çorum’daki yeri, haritası ve yol tarifi: Ulukavak Mah. Osmancık Cad. No: 233 D.', place));
 writeFileSync(new URL('gizlilik.html', root), plain('Gizlilik ve çerezler', 'MTC Mühendislik web sitesinin gizlilik ve çerez bilgileri.', privacy));
-const home = new URL('index.html', root), html = readFileSync(home, 'utf8');
 writeFileSync(home, html.replace(/<footer>[\s\S]*<\/footer>/, () => footer('').replaceAll('href="index.html#', 'href="#')));

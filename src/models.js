@@ -1,20 +1,20 @@
 // DemirDöküm kombilerin gerçek ölçülerle (1 birim = 100 mm) 3D modelleri.
 import * as THREE from 'three';
 
-const MM = 0.01, PX = 7; // PX: dokuda mm başına piksel
+export const MM = 0.01;
 const FONT = 'Archivo, Arial, sans-serif';
 
-const white = new THREE.MeshPhysicalMaterial({ color: 0xf4f5f6, roughness: 0.55, clearcoat: 0.12, clearcoatRoughness: 0.5 });
-const chassis = new THREE.MeshPhysicalMaterial({ color: 0xe2e4e7, roughness: 0.5 });
-const gap = new THREE.MeshStandardMaterial({ color: 0x55595f, roughness: 0.9 });
-const bezel = new THREE.MeshPhysicalMaterial({ color: 0x0b0c0e, roughness: 0.4, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 0.5 });
+export const white = new THREE.MeshPhysicalMaterial({ color: 0xf4f5f6, roughness: 0.55, clearcoat: 0.12, clearcoatRoughness: 0.5 });
+export const chassis = new THREE.MeshPhysicalMaterial({ color: 0xe2e4e7, roughness: 0.5 });
+export const gap = new THREE.MeshStandardMaterial({ color: 0x55595f, roughness: 0.9 });
+export const bezel = new THREE.MeshPhysicalMaterial({ color: 0x0b0c0e, roughness: 0.4, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 0.5 });
 // bağlantı metalleri: saten yüzey, ayna gibi parlamaz
-const metal = (color, roughness) => new THREE.MeshPhysicalMaterial({ color, metalness: 0.7, roughness, envMapIntensity: 1.25 });
-const brass = metal(0xd9b25f, 0.46), copper = metal(0xcf8358, 0.48), chrome = metal(0xd3d7dc, 0.42);
+export const metal = (color, roughness) => new THREE.MeshPhysicalMaterial({ color, metalness: 0.7, roughness, envMapIntensity: 1.25 });
+export const brass = metal(0xd9b25f, 0.46), copper = metal(0xcf8358, 0.48), chrome = metal(0xd3d7dc, 0.42);
 const bore = new THREE.MeshBasicMaterial({ color: 0x1b1712 });
-const plastic = new THREE.MeshPhysicalMaterial({ color: 0xb4bac1, roughness: 0.7 });
+export const plastic = new THREE.MeshPhysicalMaterial({ color: 0xb4bac1, roughness: 0.7 });
 
-function poly(pts, r) {
+export function poly(pts, r) {
   const s = new THREE.Shape(), n = pts.length;
   for (let i = 0; i < n; i++) {
     const p = new THREE.Vector2(...pts[i]);
@@ -26,22 +26,22 @@ function poly(pts, r) {
   s.closePath();
   return s;
 }
-const rect = (w, h, r) => poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], r);
+export const rect = (w, h, r) => poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], r);
 const trap = (top, bot, h, r) => poly([[-bot / 2, -h / 2], [bot / 2, -h / 2], [top / 2, h / 2], [-top / 2, h / 2]], r);
 
-function mesh(g, m, x = 0, y = 0, z = 0) {
+export function mesh(g, m, x = 0, y = 0, z = 0) {
   const o = new THREE.Mesh(g, m);
   o.position.set(x, y, z);
   o.castShadow = o.receiveShadow = true;
   return o;
 }
-function slab(shape, depth, mat, bevel = 0.03) {
-  const g = new THREE.ExtrudeGeometry(shape, { depth: depth - 2 * bevel, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 10 });
+export function slab(shape, depth, mat, bevel = 0.03, seg = 10) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: depth - 2 * bevel, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: seg });
   g.translate(0, 0, bevel);
   return mesh(g, mat);
 }
-// mm koordinatlı, merkezi orijin olan çizim dokusu
-function tex(w, h, draw) {
+// mm koordinatlı, merkezi orijin olan çizim dokusu; PX: mm başına piksel
+export function tex(w, h, draw, PX = 7) {
   const c = document.createElement('canvas');
   c.width = Math.round(w * PX); c.height = Math.round(h * PX);
   const x = c.getContext('2d');
@@ -52,7 +52,7 @@ function tex(w, h, draw) {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
-function face(shape, w, h, map, extra = {}) {
+export function face(shape, w, h, map, extra = {}) {
   const g = new THREE.ShapeGeometry(shape, 10), p = g.attributes.position, uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5);
   const m = mesh(g, new THREE.MeshPhysicalMaterial({ map, roughness: 0.5, specularIntensity: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.25, envMapIntensity: 0.4, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.55, ...extra }));
@@ -61,8 +61,8 @@ function face(shape, w, h, map, extra = {}) {
 }
 
 /* ---- çizim yardımcıları ---- */
-const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd' };
-function digits(x, str, cx, cy, h, color) {
+const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+export function digits(x, str, cx, cy, h, color) {
   const w = h * 0.5, t = h * 0.13, step = w + h * 0.24;
   x.save(); x.strokeStyle = color; x.lineWidth = t; x.lineCap = 'butt';
   let ox = cx - (step * (str.length - 1)) / 2 - w / 2;
@@ -79,17 +79,17 @@ function digits(x, str, cx, cy, h, color) {
   }
   x.restore();
 }
-const text = (x, s, px, py, size, color, w = 500) => { x.font = `${w} ${size}px ${FONT}`; x.fillStyle = color; x.fillText(s, px, py); };
-function line(x, color, lw, ...pts) {
+export const text = (x, s, px, py, size, color, w = 500) => { x.font = `${w} ${size}px ${FONT}`; x.fillStyle = color; x.fillText(s, px, py); };
+export function line(x, color, lw, ...pts) {
   x.strokeStyle = color; x.lineWidth = lw; x.beginPath();
   pts.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p))); x.stroke();
 }
-function box(x, cx, cy, w, h, r, stroke, lw, fill) {
+export function box(x, cx, cy, w, h, r, stroke, lw, fill) {
   x.beginPath(); x.roundRect(cx - w / 2, cy - h / 2, w, h, r);
   if (fill) { x.fillStyle = fill; x.fill(); }
   if (stroke) { x.strokeStyle = stroke; x.lineWidth = lw; x.stroke(); }
 }
-const icon = {
+export const icon = {
   power(x, cx, cy, s, c) { x.strokeStyle = c; x.lineWidth = s * 0.16; x.beginPath(); x.arc(cx, cy, s * 0.45, -1, Math.PI + 1); x.stroke(); line(x, c, s * 0.16, [cx, cy - s * 0.6], [cx, cy - s * 0.1]); },
   rad(x, cx, cy, s, c) { for (let i = -2; i <= 2; i++) line(x, c, s * 0.13, [cx + i * s * 0.2, cy - s * 0.4], [cx + i * s * 0.2, cy + s * 0.4]); line(x, c, s * 0.08, [cx - s * 0.5, cy - s * 0.2], [cx + s * 0.5, cy - s * 0.2]); line(x, c, s * 0.08, [cx - s * 0.5, cy + s * 0.2], [cx + s * 0.5, cy + s * 0.2]); },
   tap(x, cx, cy, s, c) { x.strokeStyle = c; x.lineWidth = s * 0.2; x.lineCap = 'butt'; x.beginPath(); x.moveTo(cx - s * 0.5, cy + s * 0.45); x.lineTo(cx - s * 0.5, cy); x.arc(cx - s * 0.1, cy, s * 0.4, Math.PI, 0); x.lineTo(cx + s * 0.3, cy + s * 0.2); x.stroke(); x.lineCap = 'round'; },
@@ -108,7 +108,7 @@ const sheen = (x, w, h) => { // parlak panelin çapraz yansıması
   x.moveTo(w * 0.12, -h / 2); x.lineTo(w / 2, -h / 2); x.lineTo(w / 2, h / 2); x.lineTo(-w * 0.08, h / 2); x.fill();
 };
 
-function logo(w, metal) {
+export function logo(w, metal) {
   const H = 130, map = tex(140, H + 10, (x) => {
     x.translate(-63.5, -65); x.fillStyle = '#fff';
     const D = (cx, x0, r) => { x.moveTo(x0, 50 - r); x.lineTo(cx, 50 - r); x.arc(cx, 50, r, -Math.PI / 2, Math.PI / 2); x.lineTo(x0, 50 + r); x.closePath(); };
@@ -137,9 +137,9 @@ function knob(r, ring) {
 }
 
 // Profili döndürerek elde edilen parça; prof: [yarıçap, y] noktaları
-const lathe = (prof, m, x, seg = 40) => { const o = mesh(new THREE.LatheGeometry([...prof].reverse().map(([r, y]) => new THREE.Vector2(r, y)), seg), m, x, 0, 0); o.receiveShadow = false; return o; };
+export const lathe = (prof, m, x, seg = 40) => { const o = mesh(new THREE.LatheGeometry([...prof].reverse().map(([r, y]) => new THREE.Vector2(r, y)), seg), m, x, 0, 0); o.receiveShadow = false; return o; };
 // rozet + pahlı altıgen somun + rakor + ağzı açık boru
-function fitting(x, r, pipe, nut, len) {
+export function fitting(x, r, pipe, nut, len) {
   const g = new THREE.Group(), R = r * 1.62;
   g.add(lathe([[0, 0.02], [r * 2, 0.02], [r * 2.05, -0.015], [r * 1.9, -0.04], [0, -0.04]], chrome, x));
   const n = new THREE.ExtrudeGeometry(new THREE.Shape(Array.from({ length: 6 }, (_, i) => new THREE.Vector2(Math.cos((i * Math.PI) / 3) * R, Math.sin((i * Math.PI) / 3) * R))), { depth: 0.1, bevelSize: 0.022, bevelThickness: 0.025, bevelOffset: -0.022, bevelSegments: 3 });
@@ -165,7 +165,7 @@ function casing(w, h, d) {
   g.add(back, mid, front);
   return g;
 }
-function put(g, o, x, y, z) { o.position.set(x, y, z); g.add(o); return o; }
+export function put(g, o, x, y, z) { o.position.set(x, y, z); g.add(o); return o; }
 function panel(g, d, y, shapeFn, w, h, draw) {
   const p = new THREE.Group();
   p.add(slab(shapeFn(0.05), 0.09, bezel, 0.025));
