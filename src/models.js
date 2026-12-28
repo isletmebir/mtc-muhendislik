@@ -157,12 +157,10 @@ function base() {
   g.add(lathe(ribs, plastic, 1.68)); // yoğuşma gideri
   return g;
 }
+// tek parça beyaz gövde; dış ölçü üreticinin verdiği toplam ölçüdür
 function casing(w, h, d) {
-  const g = base(w, h, d), split = d * 0.3;
-  const back = slab(rect(w - 0.05, h - 0.05, 0.05), split, chassis, 0.02); back.position.set(0, h / 2, -d / 2);
-  const mid = slab(rect(w - 0.1, h - 0.1, 0.05), 0.08, gap, 0.01); mid.position.set(0, h / 2, -d / 2 + split - 0.02);
-  const front = slab(rect(w, h, 0.07), d - split - 0.03, white, 0.045); front.position.set(0, h / 2, -d / 2 + split + 0.03);
-  g.add(back, mid, front);
+  const g = base(w, h, d), body = slab(rect(w, h, 0.07), d, white, 0.045);
+  body.position.set(0, h / 2, -d / 2); g.add(body);
   return g;
 }
 export function put(g, o, x, y, z) { o.position.set(x, y, z); g.add(o); return o; }
@@ -247,7 +245,7 @@ function isomix() {
 }
 function nitromix() {
   const w = 4.2, h = 7.4, d = 3.1, sy = 1.52, g = base(w, h, d);
-  const prof = (i) => poly([[-w / 2 + i, d / 2 - i], [w / 2 - i, d / 2 - i], [w / 2 - i, -d / 2 + 0.3], [w / 2 - 0.2, -d / 2 + i], [-w / 2 + 0.2, -d / 2 + i], [-w / 2 + i, -d / 2 + 0.3]], 0.06);
+  const prof = (i) => poly([[-w / 2 + i, d / 2 - i], [w / 2 - i, d / 2 - i], [w / 2 - i, -d / 2 + i], [-w / 2 + i, -d / 2 + i]], 0.06);
   const part = (y, hh, i, m) => { const o = slab(prof(i), hh, m, 0.03); o.rotation.x = -Math.PI / 2; o.position.y = y; g.add(o); };
   part(0, sy - 0.02, 0, white); part(sy - 0.1, 0.2, 0.05, gap); part(sy + 0.02, h - sy - 0.02, 0, white);
   put(g, logo(47, true), 0, 5.96, d / 2 + 0.004);
