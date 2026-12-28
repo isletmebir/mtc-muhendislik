@@ -58,7 +58,7 @@ async function start() {
   const mod = (n, m) => ((n % m) + m) % m;
 
   function draw() {
-    const intro = still ? 0 : Math.exp(-1.15 * t);
+    const intro = still ? 0 : Math.exp(-0.6 * t); // açılıştaki geliş hızı: sayı küçüldükçe yavaşlar
     for (const { g, a, tag, m, i, joint: j } of items) {
       const lane = mod(i * GAP + shift + LOOP / 2, LOOP) - LOOP / 2;
       const arc = lane - intro * (2 * half + 10), phi = arc / R;
