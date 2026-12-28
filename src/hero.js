@@ -10,6 +10,7 @@ const labels = stage.querySelector('.labels');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // EDGE: ekran kenarındaki yatıklık, TURN: kendi eksenindeki toplam dönüş, GAP: kombiler arası mesafe
+const POPULAR = 'ademix'; // üstünde "Popüler" etiketi duran model
 const RAD = Math.PI / 180, EDGE = 29 * RAD, TURN = 120 * RAD, GAP = 7.7, SPEED = 1.25;
 const TOP = 9.7, UNDER = 3.9; // yayın tepesinin üstünde ve altında kalan pay
 
@@ -47,7 +48,9 @@ async function start() {
     a.href = `kombi/${m.id}.html`; a.innerHTML = `<b>${m.name}</b><span>${m.kw}</span>`;
     if (i >= MODELS.length) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
     labels.append(a);
-    return { g, a, m, i, joint: tee() };
+    let tag = null;
+    if (m.id === POPULAR) { tag = document.createElement('span'); tag.className = 'pop'; tag.textContent = 'Popüler'; if (i >= MODELS.length) tag.setAttribute('aria-hidden', 'true'); labels.append(tag); }
+    return { g, a, tag, m, i, joint: tee() };
   });
 
   let w = 0, h = 0, half = 10, R = 40, dist = 50, tagR = 38, shift = still ? 0 : -4.5, vel = 0, t = 0, drag = null, visible = true, last = 0, raf = 0;
@@ -56,11 +59,12 @@ async function start() {
 
   function draw() {
     const intro = still ? 0 : Math.exp(-1.15 * t);
-    for (const { g, a, i, joint: j } of items) {
+    for (const { g, a, tag, m, i, joint: j } of items) {
       const lane = mod(i * GAP + shift + LOOP / 2, LOOP) - LOOP / 2;
       const arc = lane - intro * (2 * half + 10), phi = arc / R;
       g.visible = Math.abs(arc) < half * 1.1 + 7 && Math.abs(phi) < 1.3;
       a.style.visibility = g.visible ? 'visible' : 'hidden';
+      if (tag) tag.style.visibility = a.style.visibility;
       j.visible = g.visible;
       if (!g.visible) continue;
       const sin = Math.sin(phi), cos = Math.cos(phi), x = R * sin;
@@ -70,6 +74,10 @@ async function start() {
       g.rotation.set(0, -f * (TURN / 2) + Math.atan(x / dist) + intro * 0.5, -phi);
       v.set(tagR * sin, tagR * cos - R, 0).project(cam);
       a.style.transform = `translate(${((v.x + 1) / 2) * w}px,${((1 - v.y) / 2) * h}px) translate(-50%,-50%) rotate(${phi}rad)`;
+      if (tag) { // kombinin üst kenarının biraz üstünde, onunla birlikte yatar
+        v.set((R + m.h + 0.75) * sin, (R + m.h + 0.75) * cos - R, 0).project(cam);
+        tag.style.transform = `translate(${((v.x + 1) / 2) * w}px,${((1 - v.y) / 2) * h}px) translate(-50%,-50%) rotate(${phi}rad)`;
+      }
     }
     renderer.render(scene, cam);
   }
