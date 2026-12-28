@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync as write, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { CATS, GROUPS } from './climate-data.mjs';
+import { FEATURES, icon } from './features.mjs';
 const root = new URL('../', import.meta.url);
 // Stil ve betik adreslerine içerikten üretilen sürüm eklenir; dosya değişince tarayıcı önbellekteki eskisini kullanmaz
 const version = (f) => createHash('sha256').update(readFileSync(new URL('assets/' + f, root))).digest('hex').slice(0, 8);
@@ -14,25 +15,25 @@ const M = [
   { id: 'ademix',
     fit: { head: 'Tek banyolu daireler için pratik seçim', rows: [['24 kW', '80–140 m²', 'Tek duş rahatça'], ['28 kW', '120–180 m²', 'Duş ve bir musluk birlikte']], alt: ['İki banyo aynı anda kullanılacaksa', 'nitromix-ioni', 'nitromiX ioni 28'] },
     name: 'ademiX', kw: '24 / 28 kW', src: 'yeni-ademix-yogusmal-kombi-35520', text: 'LCD ekranı ve iki çevirmeli düğmesiyle kullanımı kolay, kompakt yoğuşmalı kombi.',
-    pts: [['Çevirmeli düğmeler', 'Sıcak su ve tesisat sıcaklığı ayrı düğmelerden ayarlanır.'], ['1:7 modülasyon', 'İhtiyaca göre gücünü kısar, gereksiz yakıt harcamaz.'], ['Kompakt gövde', '626×400×270 mm ölçüsüyle dar yerlere de sığar.']], ...small },
+    ...small },
   { id: 'vintomix',
     fit: { head: 'Tek banyolu, modern daireler için', rows: [['24 kW', '80–140 m²', 'Tek duş rahatça'], ['28 kW', '120–180 m²', 'Duş ve bir musluk birlikte']], alt: ['Aynı gövdeyi çevirmeli düğmeyle isterseniz', 'ademix', 'ademiX'] },
     name: 'vintomiX', kw: '24 / 28 kW', src: 'yeni-vintomix-yogusmal-kombi-35456', text: 'ademiX ile aynı kompakt gövdede, dokunmatik kontrol panelli yoğuşmalı kombi.',
-    pts: [['Dokunmatik panel', 'Düğme yok; sıcaklık ve menüler dokunmatik tuşlarla yönetilir.'], ['1:7 modülasyon', 'İhtiyaca göre gücünü kısar, gereksiz yakıt harcamaz.'], ['Kompakt gövde', '626×400×270 mm ölçüsüyle dar yerlere de sığar.']], ...small },
+    ...small },
   { id: 'nitromix',
     fit: { head: 'Orta ve büyük daireler için üç seçenek', rows: [['24 kW', '80–130 m²', 'Tek duş rahatça'], ['28 kW', '120–170 m²', 'Duş ve bir musluk birlikte'], ['35 kW', '170–230 m²', 'İki banyo, sırayla kullanım']], alt: ['İki duş aynı anda açılacaksa', 'nitromix-ioni', 'nitromiX ioni'] },
     name: 'nitromiX', kw: '24 / 28 / 35 kW', src: 'demirdokum-nitromix-duvar-tipi-hermetik-yogusmal-kombi-13952', text: 'Üç kapasite seçeneği olan, ısıtma ve sıcak su sıcaklığını aynı ekranda gösteren yoğuşmalı kombi.',
-    pts: [['Üç kapasite', '24, 28 ve 35 kW seçenekleri küçük ve büyük evlere uyar.'], ['Aydınlık ekran', 'Isıtma, sıcak su ve basınç tek bakışta görülür.'], ['Paslanmaz çelik eşanjör', 'Yüksek ısı transferi sağlayan premix eşanjör.']], cols: ['24', '28', '35'],
+    cols: ['24', '28', '35'],
     rows: [['Isıtma gücü (80-60 °C)', '5,8–22,4 kW', '6,3–26,3 kW', '6,5–34,1 kW'], ['Mevsimsel ısıtma verimliliği', '%92 (A)', '%93 (A)', '%93 (A)'], ['Sıcak su debisi (30 °C artış)', '11 l/dk', '12,5 l/dk', '15 l/dk'], ['En düşük su debisi', '1,5 l/dk', '1,5 l/dk', '1,5 l/dk'], ['Yükseklik × genişlik', '740×420 mm', '740×420 mm', '740×420 mm'], ['Derinlik', '310 mm', '340 mm', '340 mm'], ['Net ağırlık', '32,3 kg', '34 kg', '35,5 kg'], ['Ses gücü', '51 dB(A)', '52 dB(A)', '56 dB(A)'], ['Genleşme tankı', '7 lt', '7 lt', '8 lt'], ['Baca ölçüsü', '60/100 mm', '60/100 mm', '60/100 mm'], ['Koruma sınıfı', 'IPX4D', 'IPX4D', 'IPX4D'], ['Yıllık elektrik tüketimi', '46 kWh', '46 kWh', '46 kWh']] },
   { id: 'nitromix-ioni',
     fit: { head: 'İki banyolu aileler için güçlü seçim', rows: [['24 kW', '80–140 m²', 'Tek duş rahatça'], ['28 kW', '120–180 m²', 'İki duş aynı anda'], ['34 kW', '170–230 m²', 'İki duş aynı anda']], alt: ['Tek banyolu, küçük bir daire için', 'ademix', 'ademiX 24'] },
     name: 'nitromiX ioni', kw: '24 / 28 / 34 kW', src: 'demirdokum-nitromix-ioni-duvar-tipi-yogusmal-kombi-46533', text: 'Yanmayı gaz kalitesine göre kendi ayarlayan, geniş dijital ekranlı yoğuşmalı kombi.',
-    pts: [['ioni teknolojisi', 'Alevi sürekli izler, hava ve gaz karışımını gaz kalitesine göre ayarlar.'], ['1:10 modülasyon', 'Gücünü geniş bir aralıkta kısarak yakıt tasarrufu sağlar.'], ['Kolay bakım', 'Servis işlemleri yalnızca ön kapak açılarak yapılabilir.']], cols: ['P24/26', 'P28/36', 'P34/36'],
+    cols: ['P24/26', 'P28/36', 'P34/36'],
     rows: [['Isıtma gücü (50-30 °C)', '2,7–25,9 kW', '3,6–30,5 kW', '3,8–36,0 kW'], ['Isıtma gücü (80-60 °C)', '2,5–23,8 kW', '3,5–28,0 kW', '3,5–34,0 kW'], ['Sıcak su debisi (30 °C artış)', '12,3 l/dk', '17 l/dk', '17 l/dk'], ['En düşük su debisi', '1,5 l/dk', '1,5 l/dk', '1,5 l/dk'], ['Yükseklik × genişlik', '740×418 mm', '740×418 mm', '740×418 mm'], ['Derinlik', '345 mm', '345 mm', '345 mm'], ['Ağırlık', '30,5 kg', '33,5 kg', '34,0 kg'], ['Genleşme tankı', '8 lt', '8 lt', '8 lt'], ['Eşanjör', 'Paslanmaz çelik', 'Paslanmaz çelik', 'Paslanmaz çelik']] },
   { id: 'isomix',
     fit: { head: 'Çok banyolu geniş daire ve dubleksler için', rows: [['30 kW', '150–200 m²', 'İki duş ve bir musluk birlikte']], alt: ['120 m² altı, tek banyolu evler için', 'ademix', 'ademiX'] },
     name: 'isomiX', kw: '30 kW ısıtma / 35 kW sıcak su', src: 'demirdokum-isomix-duvar-tipi-yogusmal-kombi-34880', text: 'Bol sıcak su isteyen geniş evler için, renkli TFT ekranlı yoğuşmalı kombi.',
-    pts: [['23 l/dk sıcak su', 'Beş model içinde en yüksek sıcak su debisi.'], ['Renkli TFT ekran', 'Yazılı bilgilendirme ve ayrıntılı menü sunar.'], ['47 dB(A) ses gücü', 'Beş model içinde en düşük ses gücü değeri.']], cols: ['30 / 35 kW'],
+    cols: ['30 / 35 kW'],
     rows: [['Isıtma gücü (80-60 °C)', '3,5–29,9 kW'], ['Mevsimsel ısıtma verimliliği', '%94 (A)'], ['Sıcak su kapasitesi', '34,8 kW'], ['Sıcak su debisi (30 °C artış)', '23 l/dk'], ['En düşük su debisi', '1 l/dk'], ['Ölçü (Y×G×D)', '893×470×582 mm'], ['Net ağırlık (susuz)', '65 kg'], ['Ses gücü', '47 dB(A)'], ['Genleşme tankı', '12 lt'], ['Baca ölçüsü', '60/100 mm'], ['Koruma sınıfı', 'IPX4D'], ['Yıllık elektrik tüketimi', '55 kWh']] },
 ];
 const header = (r) => `<header>
@@ -216,6 +217,20 @@ const privacy = `<section class="lead">
   <h2>Kişisel verileriniz ve haklarınız</h2>
   <p>Hangi bilgiyi neden aldığımızı, kiminle paylaştığımızı ve haklarınızı <a href="kvkk.html">Aydınlatma Metni</a>’nde bulabilirsiniz.</p>
 </section>`;
+const points = (l) => `<section class="points">
+${l.map(([a, b]) => `  <div><h2>${a}</h2><p>${b}</p></div>`).join('\n')}
+</section>`;
+const feats = (l) => `<ul>
+${l.map(([k, a, b]) => `    <li>${icon(k)}<div><h3>${a}</h3><p>${b}</p></div></li>`).join('\n')}
+  </ul>`;
+const features = (l) => `<section class="feats">
+  <h2>Öne çıkan özellikler</h2>
+  ${feats(l.slice(0, 6))}
+  <details>
+    <summary><span class="ac">Tüm özellikleri göster (${l.length})</span><span class="kapa">Daha az göster</span></summary>
+  ${feats(l.slice(6))}
+  </details>
+</section>`;
 const page = (m) => `<!doctype html>
 <html lang="tr">
 <head>
@@ -255,9 +270,7 @@ ${m.fit.rows.map(([k, a, b]) => `        <li><span>${k}</span><b>${a}</b><span>$
     <p class="how"><span class="mouse">Döndürmek için sürükleyin, panele yaklaşmak için çift tıklayın</span><span class="touch">Parmağınızla çevirin, iki parmakla yakınlaştırın</span></p>
   </div>
 </section>
-<section class="points">
-${m.pts.map(([a, b]) => `  <div><h2>${a}</h2><p>${b}</p></div>`).join('\n')}
-</section>
+${FEATURES[m.id] ? features(FEATURES[m.id]) : points(m.pts)}
 <section class="tech" id="teknik">
   <h2>Teknik değerler</h2>
   <div class="wrap"${m.cols.length > 4 ? ' tabindex="0" role="region" aria-label="Teknik değerler tablosu"' : ''}><table class="c${m.cols.length}${m.cols.length > 4 ? ' wide' : ''}">

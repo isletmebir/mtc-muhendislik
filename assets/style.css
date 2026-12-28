@@ -195,3 +195,14 @@ footer .acts svg{fill:currentColor}
 .pop{padding:5px 12px;border-radius:14px;background:var(--gas);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none}
 .labels .pop{position:absolute;left:0;top:0}.pic{position:relative;text-decoration:none}.pic .pop{position:absolute;left:50%;top:21.5%;transform:translate(-50%,-50%)}
 @media(max-width:480px){.pop{padding:4px 10px;font-size:13px}.pic .pop{top:15%}}
+/* kombi sayfalarındaki "Öne çıkan özellikler" */
+.feats{padding:clamp(44px,5vw,76px) var(--g);background:#edf5f3}
+.feats ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,60px)}
+.feats li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.feats svg{width:60px;height:60px;padding:13px;border-radius:50%;background:var(--blue);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feats h3{font-size:20px;padding-top:3px}.feats p{margin-top:5px;font-size:16px;line-height:1.45;color:#434951}
+.feats summary{display:inline-flex;align-items:center;min-height:48px;margin-top:32px;padding:0 22px;border:2px solid var(--blue);border-radius:6px;color:var(--blue);font-weight:600;list-style:none;cursor:pointer}
+.feats summary::-webkit-details-marker{display:none}.feats summary:hover{background:var(--blue);color:#fff}
+.feats .kapa,.feats [open] .ac{display:none}.feats [open] .kapa{display:inline}
+@media(max-width:1080px){.feats ul{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.feats ul{grid-template-columns:1fr;gap:22px}.feats svg{width:52px;height:52px;padding:11px}.feats summary{display:flex;justify-content:center}}
