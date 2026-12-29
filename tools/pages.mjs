@@ -49,8 +49,9 @@ const header = (r) => `<header>
     <a class="btn" href="tel:+905528777725" aria-label="0552 877 77 25 numarasını arayın"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .700-.2 1z"/></svg>Ara</a>
   </div>
 </header>`;
-const PLACE = 'Ulukavak%20Mahallesi%20Osmanc%C4%B1k%20Caddesi%20No%3A233%20%C3%87orum';
-const MAP = `https://www.google.com/maps/search/?api=1&query=${PLACE}`, ROUTE = `https://www.google.com/maps/dir/?api=1&destination=${PLACE}`;
+// Google'daki "DemirDöküm - MTC Mühendislik" işletme kaydı: PLACE_ID bağlantılarda, CID gömülü haritada kullanılır
+const PLACE = encodeURIComponent('DemirDöküm - MTC Mühendislik, Çorum'), PLACE_ID = 'ChIJo0_8KTTVhkAR0M3nCErx3PE', CID = '17428069958296260048';
+const MAP = `https://www.google.com/maps/search/?api=1&query=${PLACE}&query_place_id=${PLACE_ID}`, ROUTE = `https://www.google.com/maps/dir/?api=1&destination=${PLACE}&destination_place_id=${PLACE_ID}`;
 const WA = 'https://wa.me/905528777725?text=Merhaba%2C%20bilgi%20almak%20istiyorum.';
 const footer = (r) => `<footer>
   <div class="cols">
@@ -181,7 +182,7 @@ const place = `<section class="lead">
   <p class="acts"><a class="btn" href="${ROUTE}" target="_blank" rel="noopener">Yol tarifi alın</a><a class="btn line" href="tel:+905528777725">Arayın</a></p>
 </section>
 <section class="map" aria-label="Harita">
-  <div class="frame" data-src="https://www.google.com/maps?q=${PLACE}&hl=tr&z=17&output=embed">
+  <div class="frame" data-src="https://www.google.com/maps?cid=${CID}&hl=tr&z=17&output=embed">
     <div class="ask" role="group" aria-labelledby="izin">
       <h2 id="izin">Haritayı gösterelim mi?</h2>
       <p>Harita Google’dan yüklenir. Kabul ederseniz Google, IP adresiniz gibi bilgileri alabilir ve çerez kullanabilir. Reddederseniz sitenin geri kalanı aynı şekilde çalışır. <a href="gizlilik.html">Ayrıntılar</a></p>
