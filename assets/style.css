@@ -191,10 +191,11 @@ footer .acts svg{fill:currentColor}
 @media(max-width:860px){.hub{grid-template-columns:1fr}}
 @media(max-width:480px){.wide{font-size:14px}.wide tbody th,.wide thead th:first-child{min-width:112px;max-width:112px}.btu li{grid-template-columns:3.8em 5em 1fr}}
 @media(prefers-reduced-motion:reduce){.hub img{transition:none}}
-/* ademiX üstündeki "Önerilen" etiketi */
+/* kombilerin üstündeki "Çok satan" ve "Tavsiye edilen" etiketleri */
 .pop{padding:5px 12px;border-radius:14px;background:var(--gas);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none}
 .labels .pop{position:absolute;left:0;top:0}.pic{position:relative;text-decoration:none}.pic .pop{position:absolute;left:50%;top:21.5%;transform:translate(-50%,-50%)}
 @media(max-width:480px){.pop{padding:4px 10px;font-size:13px}.pic .pop{top:15%}}
+.pic[href*="ioni"] .pop{top:10%}@media(max-width:480px){.pic[href*="ioni"] .pop{top:3.5%}}
 /* kombi sayfalarındaki "Öne çıkan özellikler" */
 .feats{padding:clamp(44px,5vw,76px) var(--g);background:#edf5f3}
 .feats ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,60px)}

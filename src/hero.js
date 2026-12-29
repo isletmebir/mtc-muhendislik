@@ -10,7 +10,7 @@ const labels = stage.querySelector('.labels');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // EDGE: ekran kenarındaki yatıklık, TURN: kendi eksenindeki toplam dönüş, GAP: kombiler arası mesafe
-const BADGED = 'ademix'; // üstünde "Önerilen" etiketi duran model
+const BADGES = { ademix: 'Çok satan', 'nitromix-ioni': 'Tavsiye edilen' }; // kombilerin üstünde duran etiketler
 const RAD = Math.PI / 180, EDGE = 29 * RAD, TURN = 120 * RAD, GAP = 7.7, SPEED = 1.25;
 const TOP = 9.7, UNDER = 3.9; // yayın tepesinin üstünde ve altında kalan pay
 
@@ -49,7 +49,7 @@ async function start() {
     if (i >= MODELS.length) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
     labels.append(a);
     let tag = null;
-    if (m.id === BADGED) { tag = document.createElement('span'); tag.className = 'pop'; tag.textContent = 'Önerilen'; if (i >= MODELS.length) tag.setAttribute('aria-hidden', 'true'); labels.append(tag); }
+    if (BADGES[m.id]) { tag = document.createElement('span'); tag.className = 'pop'; tag.textContent = BADGES[m.id]; if (i >= MODELS.length) tag.setAttribute('aria-hidden', 'true'); labels.append(tag); }
     return { g, a, tag, m, i, joint: tee() };
   });
 
