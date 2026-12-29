@@ -207,3 +207,5 @@ footer .acts svg{fill:currentColor}
 .feats .kapa,.feats [open] .ac{display:none}.feats [open] .kapa{display:inline}
 @media(max-width:1080px){.feats ul{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.feats ul{grid-template-columns:1fr;gap:22px}.feats svg{width:52px;height:52px;padding:11px}.feats summary{display:flex;justify-content:center}}
+/* 3D modellerin altındaki küçük not */
+.product .temsili{margin-top:2px;font-size:11px;line-height:1.3;text-align:center;color:#d5efe9}@media(min-width:861px){.product .look{padding-bottom:16px}}

@@ -268,6 +268,7 @@ ${m.fit.rows.map(([k, a, b]) => `        <li><span>${k}</span><b>${a}</b><span>$
       <canvas tabindex="0" role="img" aria-label="${m.name} 3D modeli. Sürükleyerek veya ok tuşlarıyla döndürün."></canvas>
     </div>
     <p class="how"><span class="mouse">Döndürmek için sürükleyin, panele yaklaşmak için çift tıklayın</span><span class="touch">Parmağınızla çevirin, iki parmakla yakınlaştırın</span></p>
+    <p class="temsili">Model temsilidir.</p>
   </div>
 </section>
 ${FEATURES[m.id] ? features(FEATURES[m.id]) : points(m.pts)}
